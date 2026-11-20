@@ -7,7 +7,9 @@ authors = [
     { name = "Albaannn", email = "albanrivet35@gmail.com" }
 ]
 requires-python = ">=3.14"
-dependencies = []
+dependencies = [
+    "requests>=2.34.2",
+]
 
 [project.scripts]
 bdd-project-s7 = "bdd_project_s7:main"
