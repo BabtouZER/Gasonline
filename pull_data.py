@@ -72,24 +72,23 @@ def insert_data():
             )
 
         prices = {
-            "Gazole": s.get("gazole_prix"),
-            "SP95": s.get("sp95_prix"),
-            "E85": s.get("e85_prix"),
-            "GPLc": s.get("gplc_prix"),
-            "E10": s.get("e10_prix"),
+            "GO": s.get("gazole_prix"),
             "SP98": s.get("sp98_prix"),
+            "SP95": s.get("sp95_prix"),
+            "E10": s.get("e10_prix"),
+            "E85": s.get("e85_prix"),
+            "GPL": s.get("gplc_prix"),
         }
 
         for fuel_type, price in prices.items():
-            if price is not None:
-                cur.execute(
-                    """
-                    INSERT INTO Gasoline (id_station, fuel_type, price, observed_at)
-                    VALUES (?, ?, ?, ?)
-                    ON CONFLICT (id_station, fuel_type, observed_at) DO NOTHING
-                    """,
-                    (s["id"], fuel_type, price, observed_at),
-                )
+            cur.execute(
+                """
+                INSERT INTO Gasoline (id_station, fuel_type, price, observed_at)
+                VALUES (?, ?, ?, ?)
+                ON CONFLICT (id_station, fuel_type, observed_at) DO NOTHING
+                """,
+                (s["id"], fuel_type, price, observed_at),
+            )
 
     conn.commit()
     conn.close()

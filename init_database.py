@@ -30,8 +30,8 @@ def create_tables(conn):
     CREATE TABLE IF NOT EXISTS Gasoline (
         id_price INTEGER PRIMARY KEY,
         id_station INTEGER NOT NULL REFERENCES Station(id_station),
-        fuel_type TEXT NOT NULL,
-        price REAL NOT NULL,
+        fuel_type TEXT,
+        price REAL,
         observed_at TEXT NOT NULL,
         UNIQUE (id_station, fuel_type, observed_at)
     );
