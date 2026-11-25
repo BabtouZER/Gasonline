@@ -1,10 +1,7 @@
-import requests
-
 import pandas as pd
 import geopandas
-import matplotlib.pyplot as plt
 import folium
-import json
+from folium.plugins import MarkerCluster
 
 from init_database import *
 
@@ -38,17 +35,17 @@ def get_price_gasoline(cur, gasoline_name):
 
 # print(get_price_gasoline(cur, "GO"))
 
-print(len(["France" for _ in range(len(get_column_table(cur, "lat")))]))
-print(len(get_column_table(cur, "Location.city")))
-print(len(get_column_table(cur, "lat")))
-print(len(get_column_table(cur, "long")))
-print(len(get_price_gasoline(cur, "GO")))
-print(len(get_price_gasoline(cur, "SP95")))
-print(len(get_price_gasoline(cur, "E85")))
-print(len(get_price_gasoline(cur, "GPL")))
-print(len(get_price_gasoline(cur, "E10")))
-print(len(get_price_gasoline(cur, "SP98")))
-print(len(get_column_table(cur, "Location.adress")))
+# print(len(["France" for _ in range(len(get_column_table(cur, "lat")))]))
+# print(len(get_column_table(cur, "Location.city")))
+# print(len(get_column_table(cur, "lat")))
+# print(len(get_column_table(cur, "long")))
+# print(len(get_price_gasoline(cur, "GO")))
+# print(len(get_price_gasoline(cur, "SP95")))
+# print(len(get_price_gasoline(cur, "E85")))
+# print(len(get_price_gasoline(cur, "GPL")))
+# print(len(get_price_gasoline(cur, "E10")))
+# print(len(get_price_gasoline(cur, "SP98")))
+# print(len(get_column_table(cur, "Location.adress")))
 
 data_city_marker = {
     "City": get_column_table(cur, "Location.city"),
@@ -81,6 +78,9 @@ m = folium.Map(
     zoom_start=6,
 )
 
+# Marker groups
+marker_cluster = MarkerCluster().add_to(m)
+
 # Add points and hover infobubbles from the GeoDataFrame
 for _, row in gdf.iterrows():
     tooltip_text = (
@@ -102,7 +102,7 @@ for _, row in gdf.iterrows():
         fill_color="red",
         fill_opacity=0.85,
         tooltip=folium.Tooltip(tooltip_text),
-    ).add_to(m)
+    ).add_to(marker_cluster)
     
 # Save and open the map in your Windows browser from WSL
 m.save("carte_carburants.html")
