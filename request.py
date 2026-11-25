@@ -65,12 +65,12 @@ for _, row in gdf.iterrows():
     tooltip_text = (
         f"<b>Ville : {row['City']}</b><br>"
         f"<b>Adresse : {row['adresse']}</b><br>"
-        f"gazole_prix: {row['gazole_prix']}<br>"
-        f"sp95_prix: {row['sp95_prix']}<br>"
-        f"e85_prix: {row['e85_prix']}<br>"
-        f"gplc_prix: {row['gplc_prix']}<br>"
-        f"e10_prix: {row['e10_prix']}<br>"
-        f"sp98_prix: {row['sp98_prix']}"
+        f"Gazoile: {row['gazole_prix']} €/litre<br>"
+        f"Sans plomb 95: {row['sp95_prix']} €/litre<br>"
+        f"Superéthanol-E85: {row['e85_prix']} €/litre<br>"
+        f"GPL: {row['gplc_prix']} €/litre<br>"
+        f"Sans plomb E10: {row['e10_prix']} €/litre<br>"
+        f"Sans Plomb 98: {row['sp98_prix']} €/litre"
     )
 
     folium.CircleMarker(
