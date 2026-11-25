@@ -24,7 +24,8 @@ data_city_marker = {
     "e85_prix": [],
     "gplc_prix": [],
     "e10_prix": [],
-    "sp98_prix": []
+    "sp98_prix": [],
+    "adresse": []
 }
 
 
@@ -40,6 +41,7 @@ for s in stations:
     data_city_marker["gplc_prix"].append(s.get("gplc_prix"))
     data_city_marker["e10_prix"].append(s.get("e10_prix"))
     data_city_marker["sp98_prix"].append(s.get("sp98_prix"))
+    data_city_marker["adresse"].append(s.get("adresse"))
 
 print(data_city_marker)
 
@@ -62,6 +64,7 @@ m = folium.Map(
 for _, row in gdf.iterrows():
     tooltip_text = (
         f"<b>Ville : {row['City']}</b><br>"
+        f"<b>Adresse : {row['adresse']}</b><br>"
         f"gazole_prix: {row['gazole_prix']}<br>"
         f"sp95_prix: {row['sp95_prix']}<br>"
         f"e85_prix: {row['e85_prix']}<br>"
@@ -79,3 +82,7 @@ for _, row in gdf.iterrows():
         fill_opacity=0.85,
         tooltip=folium.Tooltip(tooltip_text),
     ).add_to(m)
+    
+# Save and open the map in your Windows browser from WSL
+m.save("carte_carburants.html")
+print("File saved !")
