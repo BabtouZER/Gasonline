@@ -1,14 +1,14 @@
 import requests
 from contextlib import closing
 from datetime import date
-from init_database import *
+from reset_database import connect_database
 
 
 def lower_price_department(dep, fuel_type = "GO"):
-    conn = connexion()
-    cur = conn.cursor()
+    connection = connect_database()
+    cursor = connection.cursor()
 
-    cur.execute(
+    cursor.execute(
         """
         SELECT Location.adress, Location.postal_code, Location.city, Gasoline.fuel_type, Gasoline.price
         FROM Station
@@ -23,16 +23,16 @@ def lower_price_department(dep, fuel_type = "GO"):
         (dep, fuel_type),
     )
 
-    rows = cur.fetchall()
+    rows = cursor.fetchall()
     print(rows)
     for row in rows:
         print(row)
     
-    conn.close()
+    connection.close()
 
 def fuel_available(station_id):
-    with closing(connexion()) as conn:
-        return conn.execute(
+    with closing(connect_database()) as connection:
+        return connection.execute(
             """
             SELECT fuel_type, price
             FROM Gasoline
@@ -45,8 +45,8 @@ def fuel_available(station_id):
         ).fetchall()
 
 def list_by_postal_code(postal_code):
-    with closing(connexion()) as conn:
-        stations = conn.execute(
+    with closing(connect_database()) as connection:
+        stations = connection.execute(
             """
             SELECT Station.id_station, Location.adress,
                    Location.postal_code, Location.city

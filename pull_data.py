@@ -1,12 +1,12 @@
 from datetime import date
 
 import requests
-from init_database import *
+from reset_database import connect_database
 
 
-def request_api():
+def fetch_stations():
     url = "https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/prix-des-carburants-en-france-flux-instantane-v2/records"
-    stations = []
+    station_records = []
     offset = 0
 
     while True:
@@ -21,78 +21,78 @@ def request_api():
         if not page:
             break
 
-        stations.extend(page)
+        station_records.extend(page)
         offset += len(page)
 
-    return stations
+    return station_records
 
 
-def insert_data():
-    stations = request_api()
-    conn = connexion()
-    cur = conn.cursor()
+def store_station_data():
+    station_records = fetch_stations()
+    connection = connect_database()
+    cursor = connection.cursor()
     observed_at = date.today().isoformat()
 
-    for s in stations:
-        cur.execute(
+    for station in station_records:
+        cursor.execute(
             "SELECT id_station FROM Station WHERE id_station = ?",
-            (s["id"],),
+            (station["id"],),
         )
-        if cur.fetchone() is None:
-            cur.execute(
+        if cursor.fetchone() is None:
+            cursor.execute(
                 """
                 INSERT INTO Location (
                     lat, long, region, department_code, city, postal_code, adress
                 ) VALUES (?, ?, ?, ?, ?, ?, ?)
                 """,
                 (
-                    s["geom"]["lat"],
-                    s["geom"]["lon"],
-                    s["region"],
-                    s["code_departement"],
-                    s["ville"],
-                    s["cp"],
-                    s["adresse"],
+                    station["geom"]["lat"],
+                    station["geom"]["lon"],
+                    station["region"],
+                    station["code_departement"],
+                    station["ville"],
+                    station["cp"],
+                    station["adresse"],
                 ),
             )
-            id_loc = cur.lastrowid
+            location_id = cursor.lastrowid
 
-            cur.execute(
+            cursor.execute(
                 """
                 INSERT INTO Station (
                     id_station, id_loc, services, opening_schedule
                 ) VALUES (?, ?, ?, ?)
                 """,
                 (
-                    s["id"],
-                    id_loc,
-                    s.get("services"),
-                    s.get("horaires"),
+                    station["id"],
+                    location_id,
+                    station.get("services"),
+                    station.get("horaires"),
                 ),
             )
 
-        prices = {
-            "GO": s.get("gazole_prix"),
-            "SP98": s.get("sp98_prix"),
-            "SP95": s.get("sp95_prix"),
-            "E10": s.get("e10_prix"),
-            "E85": s.get("e85_prix"),
-            "GPL": s.get("gplc_prix"),
+        fuel_prices = {
+            "GO": station.get("gazole_prix"),
+            "SP98": station.get("sp98_prix"),
+            "SP95": station.get("sp95_prix"),
+            "E10": station.get("e10_prix"),
+            "E85": station.get("e85_prix"),
+            "GPL": station.get("gplc_prix"),
         }
 
-        for fuel_type, price in prices.items():
-            cur.execute(
+        for fuel_type, price in fuel_prices.items():
+            cursor.execute(
                 """
                 INSERT INTO Gasoline (id_station, fuel_type, price, observed_at)
                 VALUES (?, ?, ?, ?)
                 ON CONFLICT (id_station, fuel_type, observed_at) DO NOTHING
                 """,
-                (s["id"], fuel_type, price, observed_at),
+                (station["id"], fuel_type, price, observed_at),
             )
 
-    conn.commit()
-    conn.close()
+    connection.commit()
+    connection.close()
 
 
 if __name__ == "__main__":
-    insert_data()
+    store_station_data()

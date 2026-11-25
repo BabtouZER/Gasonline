@@ -1,15 +1,18 @@
 import sqlite3
 
 from pathlib import Path
-DB = str(Path(__file__).with_name('database.db'))
+DATABASE_PATH = Path(__file__).with_name("database.db")
 
-def connexion():
-    conn = sqlite3.connect(DB)
-    conn.execute('PRAGMA foreign_keys = ON')
-    return conn
 
-def create_tables(conn):
-    conn.executescript('''
+def connect_database():
+    connection = sqlite3.connect(DATABASE_PATH)
+    connection.execute("PRAGMA foreign_keys = ON")
+    return connection
+
+
+def create_tables(connection):
+    connection.executescript(
+        """
     CREATE TABLE IF NOT EXISTS Station (
         id_station INTEGER PRIMARY KEY,
         id_loc INTEGER NOT NULL,
@@ -35,12 +38,14 @@ def create_tables(conn):
         observed_at TEXT NOT NULL,
         UNIQUE (id_station, fuel_type, observed_at)
     );
-    ''')
-    conn.commit()
+    """
+    )
+    connection.commit()
+
 
 if __name__ == "__main__":
-    Path(DB).unlink(missing_ok=True)  # Deletes the existing database and all its data
-    conn = connexion()
-    create_tables(conn)
-    print("Database has been created :", DB)
-    conn.close()
+    DATABASE_PATH.unlink(missing_ok=True)
+    connection = connect_database()
+    create_tables(connection)
+    print("Database has been created:", DATABASE_PATH)
+    connection.close()

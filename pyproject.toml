@@ -1,29 +1,18 @@
 [project]
 name = "bdd-project-s7"
 version = "0.1.0"
-description = "Add your description here"
+description = "Explore fuel station locations and prices in France"
 readme = "README.md"
 authors = [
     { name = "Albaannn", email = "albanrivet35@gmail.com" }
 ]
 requires-python = ">=3.14"
 dependencies = [
-    "contextily>=1.7.1",
     "folium>=1.0.0",
-    "geodatasets>=2026.11.0",
     "geopandas>=1.2.0",
-    "mapclassify>=2.11.0",
-    "matplotlib>=3.11.2",
-    "mplcursors>=0.7.1",
-    "panda>=0.3.1",
     "pandas>=3.1.1",
-    "plot>=0.6.5",
-    "rasterio>=1.5.2",
     "requests>=2.34.2",
 ]
-
-[project.scripts]
-bdd-project-s7 = "bdd_project_s7:main"
 
 [build-system]
 requires = ["uv_build>=0.13.9,<0.14.0"]

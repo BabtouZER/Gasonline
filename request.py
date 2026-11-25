@@ -1,12 +1,7 @@
 import requests
-
 import pandas as pd
 import geopandas
-import matplotlib.pyplot as plt
-from geodatasets import get_path
-import mplcursors
 import folium
-import subprocess
 
 url = "https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/prix-des-carburants-en-france-flux-instantane-v2/records"
 response = requests.get(url, params={"limit": 100}, timeout=15)
