@@ -1,0 +1,1905 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_c17231fd9d6856c0ffaf8384e38f240d {
+                    position: relative;
+                    width: 100.0vw;
+                    height: 100.0vh;
+
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>/*
+ * Glyphicons Halflings -- the icon font used by folium's default Awesome Markers
+ * (Icon(prefix="glyphicon")). Extracted from Bootstrap 3's glyphicon rules only.
+ *
+ * folium previously loaded netdna's bootstrap-glyphicons.css, which despite its
+ * name ships a full Bootstrap-3 base stylesheet (normalize reset + global `body`
+ * rules) that leaked onto the host page (GH-1820). This file provides just the
+ * @font-face and .glyphicon/.glyphicon-* rules needed for the markers, with no
+ * page-wide side effects. Font files are served from jsDelivr.
+ */
+@font-face{font-family:'Glyphicons Halflings';src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot');src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot?#iefix') format('embedded-opentype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.woff') format('woff'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.ttf') format('truetype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.svg#glyphicons-halflingsregular') format('svg');}.glyphicon{position:relative;top:1px;display:inline-block;font-family:'Glyphicons Halflings';font-style:normal;font-weight:normal;line-height:1;-webkit-font-smoothing:antialiased;}
+.glyphicon-asterisk:before{content:"\2a";}
+.glyphicon-plus:before{content:"\2b";}
+.glyphicon-euro:before{content:"\20ac";}
+.glyphicon-minus:before{content:"\2212";}
+.glyphicon-cloud:before{content:"\2601";}
+.glyphicon-envelope:before{content:"\2709";}
+.glyphicon-pencil:before{content:"\270f";}
+.glyphicon-glass:before{content:"\e001";}
+.glyphicon-music:before{content:"\e002";}
+.glyphicon-search:before{content:"\e003";}
+.glyphicon-heart:before{content:"\e005";}
+.glyphicon-star:before{content:"\e006";}
+.glyphicon-star-empty:before{content:"\e007";}
+.glyphicon-user:before{content:"\e008";}
+.glyphicon-film:before{content:"\e009";}
+.glyphicon-th-large:before{content:"\e010";}
+.glyphicon-th:before{content:"\e011";}
+.glyphicon-th-list:before{content:"\e012";}
+.glyphicon-ok:before{content:"\e013";}
+.glyphicon-remove:before{content:"\e014";}
+.glyphicon-zoom-in:before{content:"\e015";}
+.glyphicon-zoom-out:before{content:"\e016";}
+.glyphicon-off:before{content:"\e017";}
+.glyphicon-signal:before{content:"\e018";}
+.glyphicon-cog:before{content:"\e019";}
+.glyphicon-trash:before{content:"\e020";}
+.glyphicon-home:before{content:"\e021";}
+.glyphicon-file:before{content:"\e022";}
+.glyphicon-time:before{content:"\e023";}
+.glyphicon-road:before{content:"\e024";}
+.glyphicon-download-alt:before{content:"\e025";}
+.glyphicon-download:before{content:"\e026";}
+.glyphicon-upload:before{content:"\e027";}
+.glyphicon-inbox:before{content:"\e028";}
+.glyphicon-play-circle:before{content:"\e029";}
+.glyphicon-repeat:before{content:"\e030";}
+.glyphicon-refresh:before{content:"\e031";}
+.glyphicon-list-alt:before{content:"\e032";}
+.glyphicon-flag:before{content:"\e034";}
+.glyphicon-headphones:before{content:"\e035";}
+.glyphicon-volume-off:before{content:"\e036";}
+.glyphicon-volume-down:before{content:"\e037";}
+.glyphicon-volume-up:before{content:"\e038";}
+.glyphicon-qrcode:before{content:"\e039";}
+.glyphicon-barcode:before{content:"\e040";}
+.glyphicon-tag:before{content:"\e041";}
+.glyphicon-tags:before{content:"\e042";}
+.glyphicon-book:before{content:"\e043";}
+.glyphicon-print:before{content:"\e045";}
+.glyphicon-font:before{content:"\e047";}
+.glyphicon-bold:before{content:"\e048";}
+.glyphicon-italic:before{content:"\e049";}
+.glyphicon-text-height:before{content:"\e050";}
+.glyphicon-text-width:before{content:"\e051";}
+.glyphicon-align-left:before{content:"\e052";}
+.glyphicon-align-center:before{content:"\e053";}
+.glyphicon-align-right:before{content:"\e054";}
+.glyphicon-align-justify:before{content:"\e055";}
+.glyphicon-list:before{content:"\e056";}
+.glyphicon-indent-left:before{content:"\e057";}
+.glyphicon-indent-right:before{content:"\e058";}
+.glyphicon-facetime-video:before{content:"\e059";}
+.glyphicon-picture:before{content:"\e060";}
+.glyphicon-map-marker:before{content:"\e062";}
+.glyphicon-adjust:before{content:"\e063";}
+.glyphicon-tint:before{content:"\e064";}
+.glyphicon-edit:before{content:"\e065";}
+.glyphicon-share:before{content:"\e066";}
+.glyphicon-check:before{content:"\e067";}
+.glyphicon-move:before{content:"\e068";}
+.glyphicon-step-backward:before{content:"\e069";}
+.glyphicon-fast-backward:before{content:"\e070";}
+.glyphicon-backward:before{content:"\e071";}
+.glyphicon-play:before{content:"\e072";}
+.glyphicon-pause:before{content:"\e073";}
+.glyphicon-stop:before{content:"\e074";}
+.glyphicon-forward:before{content:"\e075";}
+.glyphicon-fast-forward:before{content:"\e076";}
+.glyphicon-step-forward:before{content:"\e077";}
+.glyphicon-eject:before{content:"\e078";}
+.glyphicon-chevron-left:before{content:"\e079";}
+.glyphicon-chevron-right:before{content:"\e080";}
+.glyphicon-plus-sign:before{content:"\e081";}
+.glyphicon-minus-sign:before{content:"\e082";}
+.glyphicon-remove-sign:before{content:"\e083";}
+.glyphicon-ok-sign:before{content:"\e084";}
+.glyphicon-question-sign:before{content:"\e085";}
+.glyphicon-info-sign:before{content:"\e086";}
+.glyphicon-screenshot:before{content:"\e087";}
+.glyphicon-remove-circle:before{content:"\e088";}
+.glyphicon-ok-circle:before{content:"\e089";}
+.glyphicon-ban-circle:before{content:"\e090";}
+.glyphicon-arrow-left:before{content:"\e091";}
+.glyphicon-arrow-right:before{content:"\e092";}
+.glyphicon-arrow-up:before{content:"\e093";}
+.glyphicon-arrow-down:before{content:"\e094";}
+.glyphicon-share-alt:before{content:"\e095";}
+.glyphicon-resize-full:before{content:"\e096";}
+.glyphicon-resize-small:before{content:"\e097";}
+.glyphicon-exclamation-sign:before{content:"\e101";}
+.glyphicon-gift:before{content:"\e102";}
+.glyphicon-leaf:before{content:"\e103";}
+.glyphicon-eye-open:before{content:"\e105";}
+.glyphicon-eye-close:before{content:"\e106";}
+.glyphicon-warning-sign:before{content:"\e107";}
+.glyphicon-plane:before{content:"\e108";}
+.glyphicon-random:before{content:"\e110";}
+.glyphicon-comment:before{content:"\e111";}
+.glyphicon-magnet:before{content:"\e112";}
+.glyphicon-chevron-up:before{content:"\e113";}
+.glyphicon-chevron-down:before{content:"\e114";}
+.glyphicon-retweet:before{content:"\e115";}
+.glyphicon-shopping-cart:before{content:"\e116";}
+.glyphicon-folder-close:before{content:"\e117";}
+.glyphicon-folder-open:before{content:"\e118";}
+.glyphicon-resize-vertical:before{content:"\e119";}
+.glyphicon-resize-horizontal:before{content:"\e120";}
+.glyphicon-hdd:before{content:"\e121";}
+.glyphicon-bullhorn:before{content:"\e122";}
+.glyphicon-certificate:before{content:"\e124";}
+.glyphicon-thumbs-up:before{content:"\e125";}
+.glyphicon-thumbs-down:before{content:"\e126";}
+.glyphicon-hand-right:before{content:"\e127";}
+.glyphicon-hand-left:before{content:"\e128";}
+.glyphicon-hand-up:before{content:"\e129";}
+.glyphicon-hand-down:before{content:"\e130";}
+.glyphicon-circle-arrow-right:before{content:"\e131";}
+.glyphicon-circle-arrow-left:before{content:"\e132";}
+.glyphicon-circle-arrow-up:before{content:"\e133";}
+.glyphicon-circle-arrow-down:before{content:"\e134";}
+.glyphicon-globe:before{content:"\e135";}
+.glyphicon-tasks:before{content:"\e137";}
+.glyphicon-filter:before{content:"\e138";}
+.glyphicon-fullscreen:before{content:"\e140";}
+.glyphicon-dashboard:before{content:"\e141";}
+.glyphicon-heart-empty:before{content:"\e143";}
+.glyphicon-link:before{content:"\e144";}
+.glyphicon-phone:before{content:"\e145";}
+.glyphicon-usd:before{content:"\e148";}
+.glyphicon-gbp:before{content:"\e149";}
+.glyphicon-sort:before{content:"\e150";}
+.glyphicon-sort-by-alphabet:before{content:"\e151";}
+.glyphicon-sort-by-alphabet-alt:before{content:"\e152";}
+.glyphicon-sort-by-order:before{content:"\e153";}
+.glyphicon-sort-by-order-alt:before{content:"\e154";}
+.glyphicon-sort-by-attributes:before{content:"\e155";}
+.glyphicon-sort-by-attributes-alt:before{content:"\e156";}
+.glyphicon-unchecked:before{content:"\e157";}
+.glyphicon-expand:before{content:"\e158";}
+.glyphicon-collapse-down:before{content:"\e159";}
+.glyphicon-collapse-up:before{content:"\e160";}
+.glyphicon-log-in:before{content:"\e161";}
+.glyphicon-flash:before{content:"\e162";}
+.glyphicon-log-out:before{content:"\e163";}
+.glyphicon-new-window:before{content:"\e164";}
+.glyphicon-record:before{content:"\e165";}
+.glyphicon-save:before{content:"\e166";}
+.glyphicon-open:before{content:"\e167";}
+.glyphicon-saved:before{content:"\e168";}
+.glyphicon-import:before{content:"\e169";}
+.glyphicon-export:before{content:"\e170";}
+.glyphicon-send:before{content:"\e171";}
+.glyphicon-floppy-disk:before{content:"\e172";}
+.glyphicon-floppy-saved:before{content:"\e173";}
+.glyphicon-floppy-remove:before{content:"\e174";}
+.glyphicon-floppy-save:before{content:"\e175";}
+.glyphicon-floppy-open:before{content:"\e176";}
+.glyphicon-credit-card:before{content:"\e177";}
+.glyphicon-transfer:before{content:"\e178";}
+.glyphicon-cutlery:before{content:"\e179";}
+.glyphicon-header:before{content:"\e180";}
+.glyphicon-compressed:before{content:"\e181";}
+.glyphicon-earphone:before{content:"\e182";}
+.glyphicon-phone-alt:before{content:"\e183";}
+.glyphicon-tower:before{content:"\e184";}
+.glyphicon-stats:before{content:"\e185";}
+.glyphicon-sd-video:before{content:"\e186";}
+.glyphicon-hd-video:before{content:"\e187";}
+.glyphicon-subtitles:before{content:"\e188";}
+.glyphicon-sound-stereo:before{content:"\e189";}
+.glyphicon-sound-dolby:before{content:"\e190";}
+.glyphicon-sound-5-1:before{content:"\e191";}
+.glyphicon-sound-6-1:before{content:"\e192";}
+.glyphicon-sound-7-1:before{content:"\e193";}
+.glyphicon-copyright-mark:before{content:"\e194";}
+.glyphicon-registration-mark:before{content:"\e195";}
+.glyphicon-cloud-download:before{content:"\e197";}
+.glyphicon-cloud-upload:before{content:"\e198";}
+.glyphicon-tree-conifer:before{content:"\e199";}
+.glyphicon-tree-deciduous:before{content:"\e200";}
+.glyphicon-briefcase:before{content:"\1f4bc";}
+.glyphicon-calendar:before{content:"\1f4c5";}
+.glyphicon-pushpin:before{content:"\1f4cc";}
+.glyphicon-paperclip:before{content:"\1f4ce";}
+.glyphicon-camera:before{content:"\1f4f7";}
+.glyphicon-lock:before{content:"\1f512";}
+.glyphicon-bell:before{content:"\1f514";}
+.glyphicon-bookmark:before{content:"\1f516";}
+.glyphicon-fire:before{content:"\1f525";}
+.glyphicon-wrench:before{content:"\1f527";}
+</style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_c17231fd9d6856c0ffaf8384e38f240d" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_c17231fd9d6856c0ffaf8384e38f240d = L.map(
+                "map_c17231fd9d6856c0ffaf8384e38f240d",
+                {
+                    center: [46.603354, 1.888334],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 6,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_cee13d9efdc7cb72da820c2d8d5db556 = L.tileLayer(
+                "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",
+                {
+  "minZoom": 0,
+  "maxZoom": 18,
+  "maxNativeZoom": 18,
+  "noWrap": false,
+  "attribution": "Tiles \u0026copy; Esri",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_cee13d9efdc7cb72da820c2d8d5db556.addTo(map_c17231fd9d6856c0ffaf8384e38f240d);
+        
+    
+            var circle_marker_d38d8a42de12f2ca3bd26bf04d781640 = L.circleMarker(
+                [47.257413021458, 5.9240872885659],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c17231fd9d6856c0ffaf8384e38f240d);
+        
+    
+            circle_marker_d38d8a42de12f2ca3bd26bf04d781640.bindTooltip(
+                `<div>
+                     <b>Ville : Pouilley-les-Vignes</b><br>gazole_prix: 2.039<br>sp95_prix: nan<br>e85_prix: 0.899<br>gplc_prix: 1.099<br>e10_prix: 1.919<br>sp98_prix: 1.99
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f97a103fe731d00efff8f7d916d7c44f = L.circleMarker(
+                [48.18763, 3.304],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c17231fd9d6856c0ffaf8384e38f240d);
+        
+    
+            circle_marker_f97a103fe731d00efff8f7d916d7c44f.bindTooltip(
+                `<div>
+                     <b>Ville : Sens</b><br>gazole_prix: 2.099<br>sp95_prix: nan<br>e85_prix: 0.869<br>gplc_prix: nan<br>e10_prix: 1.929<br>sp98_prix: 2.019
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_aede7457453d5700592e14c5533ae6f3 = L.circleMarker(
+                [44.934, 6.733],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c17231fd9d6856c0ffaf8384e38f240d);
+        
+    
+            circle_marker_aede7457453d5700592e14c5533ae6f3.bindTooltip(
+                `<div>
+                     <b>Ville : Montgenèvre</b><br>gazole_prix: 2.179<br>sp95_prix: nan<br>e85_prix: 0.945<br>gplc_prix: nan<br>e10_prix: 2.099<br>sp98_prix: 2.109
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_12f54ffdedb4c0359d05b21fbafa926c = L.circleMarker(
+                [43.572, 7.016],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c17231fd9d6856c0ffaf8384e38f240d);
+        
+    
+            circle_marker_12f54ffdedb4c0359d05b21fbafa926c.bindTooltip(
+                `<div>
+                     <b>Ville : Le Cannet</b><br>gazole_prix: 2.129<br>sp95_prix: nan<br>e85_prix: nan<br>gplc_prix: nan<br>e10_prix: 1.979<br>sp98_prix: 2.089
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0522410564a9214be4353f75300104ca = L.circleMarker(
+                [44.623, -0.787],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c17231fd9d6856c0ffaf8384e38f240d);
+        
+    
+            circle_marker_0522410564a9214be4353f75300104ca.bindTooltip(
+                `<div>
+                     <b>Ville : Le Barp</b><br>gazole_prix: 2.059<br>sp95_prix: nan<br>e85_prix: nan<br>gplc_prix: nan<br>e10_prix: 1.949<br>sp98_prix: 2.129
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_36976bddac859f0f08fed94239a2df82 = L.circleMarker(
+                [46.7535171497, 3.1406912128899998],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c17231fd9d6856c0ffaf8384e38f240d);
+        
+    
+            circle_marker_36976bddac859f0f08fed94239a2df82.bindTooltip(
+                `<div>
+                     <b>Ville : Chantenay-Saint-Imbert</b><br>gazole_prix: 2.189<br>sp95_prix: nan<br>e85_prix: 0.899<br>gplc_prix: nan<br>e10_prix: 1.99<br>sp98_prix: 1.99
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2ad53a7b972186e7127b1700581d1030 = L.circleMarker(
+                [43.651, 3.547],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c17231fd9d6856c0ffaf8384e38f240d);
+        
+    
+            circle_marker_2ad53a7b972186e7127b1700581d1030.bindTooltip(
+                `<div>
+                     <b>Ville : Gignac</b><br>gazole_prix: 2.013<br>sp95_prix: nan<br>e85_prix: 0.858<br>gplc_prix: nan<br>e10_prix: 1.863<br>sp98_prix: 1.981
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_bc71a1613b27fb67d71035683aae1b23 = L.circleMarker(
+                [48.9327, 2.3044],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c17231fd9d6856c0ffaf8384e38f240d);
+        
+    
+            circle_marker_bc71a1613b27fb67d71035683aae1b23.bindTooltip(
+                `<div>
+                     <b>Ville : Gennevilliers</b><br>gazole_prix: 2.099<br>sp95_prix: 2.049<br>e85_prix: nan<br>gplc_prix: nan<br>e10_prix: 1.999<br>sp98_prix: 2.099
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e63f3a8081db29f0dc7a607f93586342 = L.circleMarker(
+                [50.04553, 1.52668],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c17231fd9d6856c0ffaf8384e38f240d);
+        
+    
+            circle_marker_e63f3a8081db29f0dc7a607f93586342.bindTooltip(
+                `<div>
+                     <b>Ville : Dargnies</b><br>gazole_prix: 2.155<br>sp95_prix: 2.155<br>e85_prix: nan<br>gplc_prix: nan<br>e10_prix: nan<br>sp98_prix: 2.219
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_11cfdcde6835b56f2eb3826f6ce3810e = L.circleMarker(
+                [48.061, -2.69],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c17231fd9d6856c0ffaf8384e38f240d);
+        
+    
+            circle_marker_11cfdcde6835b56f2eb3826f6ce3810e.bindTooltip(
+                `<div>
+                     <b>Ville : Bréhan</b><br>gazole_prix: 2.039<br>sp95_prix: 1.949<br>e85_prix: nan<br>gplc_prix: nan<br>e10_prix: nan<br>sp98_prix: 2.049
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e1f76a6167c470babbcc85c7b10f4d92 = L.circleMarker(
+                [44.240241001506, 2.0328320468272003],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c17231fd9d6856c0ffaf8384e38f240d);
+        
+    
+            circle_marker_e1f76a6167c470babbcc85c7b10f4d92.bindTooltip(
+                `<div>
+                     <b>Ville : La Fouillade</b><br>gazole_prix: 2.059<br>sp95_prix: nan<br>e85_prix: nan<br>gplc_prix: nan<br>e10_prix: 1.899<br>sp98_prix: 1.999
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_49f65ed68e0a015ff72e765dbb4f2502 = L.circleMarker(
+                [48.9660970452, 2.36413094302],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c17231fd9d6856c0ffaf8384e38f240d);
+        
+    
+            circle_marker_49f65ed68e0a015ff72e765dbb4f2502.bindTooltip(
+                `<div>
+                     <b>Ville : Saint-Denis</b><br>gazole_prix: 2.006<br>sp95_prix: nan<br>e85_prix: 0.924<br>gplc_prix: nan<br>e10_prix: 1.881<br>sp98_prix: 1.99
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_435644f74c17666f6d780e43bac71f25 = L.circleMarker(
+                [49.301637, 1.165554],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c17231fd9d6856c0ffaf8384e38f240d);
+        
+    
+            circle_marker_435644f74c17666f6d780e43bac71f25.bindTooltip(
+                `<div>
+                     <b>Ville : Les Damps</b><br>gazole_prix: 1.999<br>sp95_prix: nan<br>e85_prix: 0.909<br>gplc_prix: nan<br>e10_prix: 1.899<br>sp98_prix: 1.999
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8c0ad551838e07003509d7a9e9aac888 = L.circleMarker(
+                [43.773, -0.567],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c17231fd9d6856c0ffaf8384e38f240d);
+        
+    
+            circle_marker_8c0ad551838e07003509d7a9e9aac888.bindTooltip(
+                `<div>
+                     <b>Ville : Saint-Sever</b><br>gazole_prix: 2.071<br>sp95_prix: nan<br>e85_prix: nan<br>gplc_prix: 1.185<br>e10_prix: 1.94<br>sp98_prix: 2.098
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6fc941880a6726065d8f8dad66ba5546 = L.circleMarker(
+                [45.745, 5.183],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c17231fd9d6856c0ffaf8384e38f240d);
+        
+    
+            circle_marker_6fc941880a6726065d8f8dad66ba5546.bindTooltip(
+                `<div>
+                     <b>Ville : Tignieu-Jameyzieu</b><br>gazole_prix: 2.018<br>sp95_prix: 1.998<br>e85_prix: 0.869<br>gplc_prix: 0.998<br>e10_prix: 1.894<br>sp98_prix: 2.002
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d12e70ff687c23ad2a58a6cabaee1eb8 = L.circleMarker(
+                [45.386, 5.998],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c17231fd9d6856c0ffaf8384e38f240d);
+        
+    
+            circle_marker_d12e70ff687c23ad2a58a6cabaee1eb8.bindTooltip(
+                `<div>
+                     <b>Ville : Le Cheylas</b><br>gazole_prix: 2.097<br>sp95_prix: nan<br>e85_prix: nan<br>gplc_prix: nan<br>e10_prix: 1.931<br>sp98_prix: 2.098
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a39f15697e357e795e41e377780bb4db = L.circleMarker(
+                [49.404, 3.008],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c17231fd9d6856c0ffaf8384e38f240d);
+        
+    
+            circle_marker_a39f15697e357e795e41e377780bb4db.bindTooltip(
+                `<div>
+                     <b>Ville : Cuise-la-Motte</b><br>gazole_prix: 2.021<br>sp95_prix: nan<br>e85_prix: nan<br>gplc_prix: nan<br>e10_prix: 1.885<br>sp98_prix: 1.99
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_32f7d471a521050bf07fc4f71eefed54 = L.circleMarker(
+                [48.6840914, 3.0871627000000004],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c17231fd9d6856c0ffaf8384e38f240d);
+        
+    
+            circle_marker_32f7d471a521050bf07fc4f71eefed54.bindTooltip(
+                `<div>
+                     <b>Ville : Vaudoy-en-Brie</b><br>gazole_prix: 2.299<br>sp95_prix: nan<br>e85_prix: 0.899<br>gplc_prix: nan<br>e10_prix: 2.249<br>sp98_prix: 2.299
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_86a175f54867f82c9f795cd8a4a251b5 = L.circleMarker(
+                [44.542, -0.242],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c17231fd9d6856c0ffaf8384e38f240d);
+        
+    
+            circle_marker_86a175f54867f82c9f795cd8a4a251b5.bindTooltip(
+                `<div>
+                     <b>Ville : Langon</b><br>gazole_prix: 1.993<br>sp95_prix: 1.965<br>e85_prix: nan<br>gplc_prix: nan<br>e10_prix: 1.838<br>sp98_prix: 1.958
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8b33718e6de6cda3aee1edd05e010808 = L.circleMarker(
+                [43.454, 1.585],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c17231fd9d6856c0ffaf8384e38f240d);
+        
+    
+            circle_marker_8b33718e6de6cda3aee1edd05e010808.bindTooltip(
+                `<div>
+                     <b>Ville : Montgiscard</b><br>gazole_prix: 2.009<br>sp95_prix: nan<br>e85_prix: 0.858<br>gplc_prix: 1.079<br>e10_prix: 1.877<br>sp98_prix: 1.989
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b6da02fe2baeb6b215dd5e46fed7f599 = L.circleMarker(
+                [45.160197050871, 4.6328811656225],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c17231fd9d6856c0ffaf8384e38f240d);
+        
+    
+            circle_marker_b6da02fe2baeb6b215dd5e46fed7f599.bindTooltip(
+                `<div>
+                     <b>Ville : Satillieu</b><br>gazole_prix: 2.13<br>sp95_prix: 1.98<br>e85_prix: nan<br>gplc_prix: nan<br>e10_prix: nan<br>sp98_prix: nan
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7f63553c96bc2c2d229841816135ac05 = L.circleMarker(
+                [50.12359, 3.68934],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c17231fd9d6856c0ffaf8384e38f240d);
+        
+    
+            circle_marker_7f63553c96bc2c2d229841816135ac05.bindTooltip(
+                `<div>
+                     <b>Ville : Landrecies</b><br>gazole_prix: 2.03<br>sp95_prix: nan<br>e85_prix: nan<br>gplc_prix: nan<br>e10_prix: 1.896<br>sp98_prix: 1.996
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_98d169d334c99c8dd6fe00652d1ba6d5 = L.circleMarker(
+                [45.4343614775, 4.33156142347],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c17231fd9d6856c0ffaf8384e38f240d);
+        
+    
+            circle_marker_98d169d334c99c8dd6fe00652d1ba6d5.bindTooltip(
+                `<div>
+                     <b>Ville : Roche-la-Molière</b><br>gazole_prix: 2.169<br>sp95_prix: 1.999<br>e85_prix: 0.899<br>gplc_prix: nan<br>e10_prix: 1.959<br>sp98_prix: nan
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9e1c4aa88e4764e9d0480dc51d1d3eca = L.circleMarker(
+                [43.655, 3.996],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c17231fd9d6856c0ffaf8384e38f240d);
+        
+    
+            circle_marker_9e1c4aa88e4764e9d0480dc51d1d3eca.bindTooltip(
+                `<div>
+                     <b>Ville : Baillargues</b><br>gazole_prix: 2.059<br>sp95_prix: nan<br>e85_prix: nan<br>gplc_prix: nan<br>e10_prix: 1.929<br>sp98_prix: 2.039
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_112b02b69d13aeba625e6807cbdc33f3 = L.circleMarker(
+                [43.967, 6.507],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c17231fd9d6856c0ffaf8384e38f240d);
+        
+    
+            circle_marker_112b02b69d13aeba625e6807cbdc33f3.bindTooltip(
+                `<div>
+                     <b>Ville : Saint-André-les-Alpes</b><br>gazole_prix: 2.23<br>sp95_prix: 1.99<br>e85_prix: nan<br>gplc_prix: nan<br>e10_prix: nan<br>sp98_prix: nan
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3e46df8073c75b817cf86053583c9226 = L.circleMarker(
+                [46.163834319677, 6.3494833495813],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c17231fd9d6856c0ffaf8384e38f240d);
+        
+    
+            circle_marker_3e46df8073c75b817cf86053583c9226.bindTooltip(
+                `<div>
+                     <b>Ville : Fillinges</b><br>gazole_prix: 2.189<br>sp95_prix: 2.029<br>e85_prix: nan<br>gplc_prix: nan<br>e10_prix: nan<br>sp98_prix: 2.089
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_96af5821d58d7589e4191e88d82c3086 = L.circleMarker(
+                [43.316, 6.275],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c17231fd9d6856c0ffaf8384e38f240d);
+        
+    
+            circle_marker_96af5821d58d7589e4191e88d82c3086.bindTooltip(
+                `<div>
+                     <b>Ville : Gonfaron</b><br>gazole_prix: 2.029<br>sp95_prix: nan<br>e85_prix: 0.869<br>gplc_prix: nan<br>e10_prix: 1.999<br>sp98_prix: 2.099
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_00a99e676953fe538288bdf23b97ef43 = L.circleMarker(
+                [48.036, 3.305],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c17231fd9d6856c0ffaf8384e38f240d);
+        
+    
+            circle_marker_00a99e676953fe538288bdf23b97ef43.bindTooltip(
+                `<div>
+                     <b>Ville : Saint-Julien-du-Sault</b><br>gazole_prix: 2.056<br>sp95_prix: nan<br>e85_prix: nan<br>gplc_prix: nan<br>e10_prix: 1.915<br>sp98_prix: 1.999
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_babc3df3f43c617b36cf032cd0f9d0b0 = L.circleMarker(
+                [48.93482, 2.8829],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c17231fd9d6856c0ffaf8384e38f240d);
+        
+    
+            circle_marker_babc3df3f43c617b36cf032cd0f9d0b0.bindTooltip(
+                `<div>
+                     <b>Ville : Nanteuil-lès-Meaux</b><br>gazole_prix: 2.028<br>sp95_prix: nan<br>e85_prix: nan<br>gplc_prix: nan<br>e10_prix: 1.911<br>sp98_prix: 1.988
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e6fda84398036939399c2988f92346af = L.circleMarker(
+                [45.402, 2.042],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c17231fd9d6856c0ffaf8384e38f240d);
+        
+    
+            circle_marker_e6fda84398036939399c2988f92346af.bindTooltip(
+                `<div>
+                     <b>Ville : Égletons</b><br>gazole_prix: 2.059<br>sp95_prix: nan<br>e85_prix: nan<br>gplc_prix: nan<br>e10_prix: 1.963<br>sp98_prix: 2.036
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3612834b8d048de097e31264ae39a4d9 = L.circleMarker(
+                [47.867, 4.572],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c17231fd9d6856c0ffaf8384e38f240d);
+        
+    
+            circle_marker_3612834b8d048de097e31264ae39a4d9.bindTooltip(
+                `<div>
+                     <b>Ville : Châtillon-sur-Seine</b><br>gazole_prix: 2.049<br>sp95_prix: nan<br>e85_prix: 0.858<br>gplc_prix: nan<br>e10_prix: 1.919<br>sp98_prix: 2.039
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a6bd9b589beb6b4721146282930f78a1 = L.circleMarker(
+                [43.427, 6.745],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c17231fd9d6856c0ffaf8384e38f240d);
+        
+    
+            circle_marker_a6bd9b589beb6b4721146282930f78a1.bindTooltip(
+                `<div>
+                     <b>Ville : Fréjus</b><br>gazole_prix: 1.993<br>sp95_prix: nan<br>e85_prix: 0.904<br>gplc_prix: nan<br>e10_prix: 1.951<br>sp98_prix: 1.99
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0bf472ed56030cbfd6c61bcd0baf2f40 = L.circleMarker(
+                [44.84914, 0.10267],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c17231fd9d6856c0ffaf8384e38f240d);
+        
+    
+            circle_marker_0bf472ed56030cbfd6c61bcd0baf2f40.bindTooltip(
+                `<div>
+                     <b>Ville : Vélines</b><br>gazole_prix: 2.111<br>sp95_prix: 1.999<br>e85_prix: nan<br>gplc_prix: nan<br>e10_prix: nan<br>sp98_prix: 2.08
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5486eb22d3ddfc2493b61e63ce0a1f0d = L.circleMarker(
+                [44.07487, 1.51788],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c17231fd9d6856c0ffaf8384e38f240d);
+        
+    
+            circle_marker_5486eb22d3ddfc2493b61e63ce0a1f0d.bindTooltip(
+                `<div>
+                     <b>Ville : Nègrepelisse</b><br>gazole_prix: 2.079<br>sp95_prix: 2.039<br>e85_prix: nan<br>gplc_prix: nan<br>e10_prix: 1.959<br>sp98_prix: 2.059
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_859e3ce110b8901d4e6ca7003c42f982 = L.circleMarker(
+                [50.93612, 1.80599],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c17231fd9d6856c0ffaf8384e38f240d);
+        
+    
+            circle_marker_859e3ce110b8901d4e6ca7003c42f982.bindTooltip(
+                `<div>
+                     <b>Ville : Coquelles</b><br>gazole_prix: 2.049<br>sp95_prix: 1.959<br>e85_prix: 0.805<br>gplc_prix: 0.969<br>e10_prix: 1.913<br>sp98_prix: 2.029
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ec34f74f7a4c22c2ef0cc2dda6dc6383 = L.circleMarker(
+                [48.80694774210001, 2.43827166369],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c17231fd9d6856c0ffaf8384e38f240d);
+        
+    
+            circle_marker_ec34f74f7a4c22c2ef0cc2dda6dc6383.bindTooltip(
+                `<div>
+                     <b>Ville : Maisons-Alfort</b><br>gazole_prix: 2.169<br>sp95_prix: nan<br>e85_prix: 0.919<br>gplc_prix: nan<br>e10_prix: 1.989<br>sp98_prix: 2.299
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_59a180516f57f21d7078e97c61273f17 = L.circleMarker(
+                [43.341, 5.457],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c17231fd9d6856c0ffaf8384e38f240d);
+        
+    
+            circle_marker_59a180516f57f21d7078e97c61273f17.bindTooltip(
+                `<div>
+                     <b>Ville : Plan-de-Cuques</b><br>gazole_prix: 2.143<br>sp95_prix: nan<br>e85_prix: 1.02<br>gplc_prix: nan<br>e10_prix: 1.878<br>sp98_prix: 1.978
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2f69fcb15f66c697b08ea02c95a4660d = L.circleMarker(
+                [49.271, -0.694],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c17231fd9d6856c0ffaf8384e38f240d);
+        
+    
+            circle_marker_2f69fcb15f66c697b08ea02c95a4660d.bindTooltip(
+                `<div>
+                     <b>Ville : Bayeux</b><br>gazole_prix: 2.181<br>sp95_prix: nan<br>e85_prix: nan<br>gplc_prix: nan<br>e10_prix: 1.978<br>sp98_prix: 2.078
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1c711ee19168d3eb392bd10661b0e2b2 = L.circleMarker(
+                [46.501, 6.028],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c17231fd9d6856c0ffaf8384e38f240d);
+        
+    
+            circle_marker_1c711ee19168d3eb392bd10661b0e2b2.bindTooltip(
+                `<div>
+                     <b>Ville : Les Rousses</b><br>gazole_prix: 2.099<br>sp95_prix: nan<br>e85_prix: 0.858<br>gplc_prix: nan<br>e10_prix: 1.969<br>sp98_prix: 2.089
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_94c2938ce30275be5968436ad3ca4a1a = L.circleMarker(
+                [48.847, 2.416],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c17231fd9d6856c0ffaf8384e38f240d);
+        
+    
+            circle_marker_94c2938ce30275be5968436ad3ca4a1a.bindTooltip(
+                `<div>
+                     <b>Ville : Paris</b><br>gazole_prix: 2.299<br>sp95_prix: nan<br>e85_prix: nan<br>gplc_prix: nan<br>e10_prix: 2.249<br>sp98_prix: 2.299
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b599a9056d0664efa13a3ccde974b1b4 = L.circleMarker(
+                [46.536, 3.203],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c17231fd9d6856c0ffaf8384e38f240d);
+        
+    
+            circle_marker_b599a9056d0664efa13a3ccde974b1b4.bindTooltip(
+                `<div>
+                     <b>Ville : Souvigny</b><br>gazole_prix: 2.129<br>sp95_prix: 2.079<br>e85_prix: nan<br>gplc_prix: nan<br>e10_prix: 1.999<br>sp98_prix: nan
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ab69b1097e198a373a5011484ad6b11f = L.circleMarker(
+                [48.79, 2.642],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c17231fd9d6856c0ffaf8384e38f240d);
+        
+    
+            circle_marker_ab69b1097e198a373a5011484ad6b11f.bindTooltip(
+                `<div>
+                     <b>Ville : Roissy-en-Brie</b><br>gazole_prix: 1.99<br>sp95_prix: 1.959<br>e85_prix: nan<br>gplc_prix: nan<br>e10_prix: 1.879<br>sp98_prix: 1.969
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1215dcc69d621f48781deabcc8109b70 = L.circleMarker(
+                [43.382, -1.649],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c17231fd9d6856c0ffaf8384e38f240d);
+        
+    
+            circle_marker_1215dcc69d621f48781deabcc8109b70.bindTooltip(
+                `<div>
+                     <b>Ville : Saint-Jean-de-Luz</b><br>gazole_prix: 1.989<br>sp95_prix: nan<br>e85_prix: nan<br>gplc_prix: nan<br>e10_prix: 1.99<br>sp98_prix: nan
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3ebf0dc3dd073feddd40c77c89159bb9 = L.circleMarker(
+                [47.10875, 5.50677],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c17231fd9d6856c0ffaf8384e38f240d);
+        
+    
+            circle_marker_3ebf0dc3dd073feddd40c77c89159bb9.bindTooltip(
+                `<div>
+                     <b>Ville : Dole</b><br>gazole_prix: 1.989<br>sp95_prix: 1.909<br>e85_prix: 0.858<br>gplc_prix: 1.096<br>e10_prix: 1.859<br>sp98_prix: nan
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7112c7e55e893a7566f1e7a193166bdb = L.circleMarker(
+                [46.567, 0.86],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c17231fd9d6856c0ffaf8384e38f240d);
+        
+    
+            circle_marker_7112c7e55e893a7566f1e7a193166bdb.bindTooltip(
+                `<div>
+                     <b>Ville : Saint-Savin</b><br>gazole_prix: 2.099<br>sp95_prix: 2.049<br>e85_prix: nan<br>gplc_prix: nan<br>e10_prix: 1.969<br>sp98_prix: nan
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_abfa0b7d8af200bcb77dfffb203d37e4 = L.circleMarker(
+                [46.752, 2.416],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c17231fd9d6856c0ffaf8384e38f240d);
+        
+    
+            circle_marker_abfa0b7d8af200bcb77dfffb203d37e4.bindTooltip(
+                `<div>
+                     <b>Ville : Farges-Allichamps</b><br>gazole_prix: 2.325<br>sp95_prix: nan<br>e85_prix: nan<br>gplc_prix: 1.189<br>e10_prix: 2.183<br>sp98_prix: 2.283
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c2a474e7823140d7dbdb72c2f63e02ad = L.circleMarker(
+                [48.781, 2.183],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c17231fd9d6856c0ffaf8384e38f240d);
+        
+    
+            circle_marker_c2a474e7823140d7dbdb72c2f63e02ad.bindTooltip(
+                `<div>
+                     <b>Ville : Vélizy-Villacoublay</b><br>gazole_prix: 2.169<br>sp95_prix: nan<br>e85_prix: nan<br>gplc_prix: nan<br>e10_prix: 1.989<br>sp98_prix: 2.169
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_01824c97645e7269cb8b4551baf4b344 = L.circleMarker(
+                [48.411, -4.087],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c17231fd9d6856c0ffaf8384e38f240d);
+        
+    
+            circle_marker_01824c97645e7269cb8b4551baf4b344.bindTooltip(
+                `<div>
+                     <b>Ville : Sizun</b><br>gazole_prix: 2.099<br>sp95_prix: 1.999<br>e85_prix: nan<br>gplc_prix: nan<br>e10_prix: nan<br>sp98_prix: 2.079
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_29a1b43bbd46077151c0321bfdd35963 = L.circleMarker(
+                [45.071202, 1.737681],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c17231fd9d6856c0ffaf8384e38f240d);
+        
+    
+            circle_marker_29a1b43bbd46077151c0321bfdd35963.bindTooltip(
+                `<div>
+                     <b>Ville : Le Pescher</b><br>gazole_prix: 2.23<br>sp95_prix: nan<br>e85_prix: nan<br>gplc_prix: nan<br>e10_prix: nan<br>sp98_prix: 1.99
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3e7fcd54d1b2a3599916306f2e12ff63 = L.circleMarker(
+                [46.645, -0.253],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c17231fd9d6856c0ffaf8384e38f240d);
+        
+    
+            circle_marker_3e7fcd54d1b2a3599916306f2e12ff63.bindTooltip(
+                `<div>
+                     <b>Ville : Parthenay</b><br>gazole_prix: 1.979<br>sp95_prix: nan<br>e85_prix: nan<br>gplc_prix: nan<br>e10_prix: 1.899<br>sp98_prix: 1.999
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b60c425ded0475bfca7caf3c61700dff = L.circleMarker(
+                [45.89894, 1.31097],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c17231fd9d6856c0ffaf8384e38f240d);
+        
+    
+            circle_marker_b60c425ded0475bfca7caf3c61700dff.bindTooltip(
+                `<div>
+                     <b>Ville : Rilhac-Rancon</b><br>gazole_prix: 2.229<br>sp95_prix: 2.149<br>e85_prix: nan<br>gplc_prix: nan<br>e10_prix: nan<br>sp98_prix: 2.149
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1fde84e702fcf1bcde6e78afc723e26f = L.circleMarker(
+                [43.558, -0.284],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c17231fd9d6856c0ffaf8384e38f240d);
+        
+    
+            circle_marker_1fde84e702fcf1bcde6e78afc723e26f.bindTooltip(
+                `<div>
+                     <b>Ville : Garlin</b><br>gazole_prix: 2.129<br>sp95_prix: nan<br>e85_prix: 0.858<br>gplc_prix: nan<br>e10_prix: 1.979<br>sp98_prix: 2.099
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_98f71dfe0c22a902ae6d162d25cb3920 = L.circleMarker(
+                [48.626, 2.63],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c17231fd9d6856c0ffaf8384e38f240d);
+        
+    
+            circle_marker_98f71dfe0c22a902ae6d162d25cb3920.bindTooltip(
+                `<div>
+                     <b>Ville : Évry-Grégy-sur-Yerre</b><br>gazole_prix: 2.192<br>sp95_prix: nan<br>e85_prix: 1.039<br>gplc_prix: nan<br>e10_prix: 1.99<br>sp98_prix: 1.99
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c8564effb38b1c81b804d4a28d8994d2 = L.circleMarker(
+                [45.56, 4.81],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c17231fd9d6856c0ffaf8384e38f240d);
+        
+    
+            circle_marker_c8564effb38b1c81b804d4a28d8994d2.bindTooltip(
+                `<div>
+                     <b>Ville : Loire-sur-Rhône</b><br>gazole_prix: nan<br>sp95_prix: nan<br>e85_prix: nan<br>gplc_prix: nan<br>e10_prix: nan<br>sp98_prix: nan
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c5ee475b1be2f2cf80ffe5992baba3d3 = L.circleMarker(
+                [45.943, 4.715],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c17231fd9d6856c0ffaf8384e38f240d);
+        
+    
+            circle_marker_c5ee475b1be2f2cf80ffe5992baba3d3.bindTooltip(
+                `<div>
+                     <b>Ville : Anse</b><br>gazole_prix: 2.209<br>sp95_prix: 2.089<br>e85_prix: nan<br>gplc_prix: nan<br>e10_prix: nan<br>sp98_prix: 2.129
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a4e518128b5b585191f2d570d3621edf = L.circleMarker(
+                [48.611, 2.452],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c17231fd9d6856c0ffaf8384e38f240d);
+        
+    
+            circle_marker_a4e518128b5b585191f2d570d3621edf.bindTooltip(
+                `<div>
+                     <b>Ville : Corbeil-Essonnes</b><br>gazole_prix: 2.084<br>sp95_prix: nan<br>e85_prix: nan<br>gplc_prix: nan<br>e10_prix: 1.878<br>sp98_prix: 1.978
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_fde24cef01cf35a6d97358bd0b4a55b0 = L.circleMarker(
+                [45.053, 3.9],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c17231fd9d6856c0ffaf8384e38f240d);
+        
+    
+            circle_marker_fde24cef01cf35a6d97358bd0b4a55b0.bindTooltip(
+                `<div>
+                     <b>Ville : Chadrac</b><br>gazole_prix: 2.12<br>sp95_prix: nan<br>e85_prix: nan<br>gplc_prix: nan<br>e10_prix: 1.959<br>sp98_prix: 2.119
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_adbc209ba5462c532385b6fc263e5c96 = L.circleMarker(
+                [48.2666363, 5.8637440000000005],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c17231fd9d6856c0ffaf8384e38f240d);
+        
+    
+            circle_marker_adbc209ba5462c532385b6fc263e5c96.bindTooltip(
+                `<div>
+                     <b>Ville : Sandaucourt</b><br>gazole_prix: 2.181<br>sp95_prix: nan<br>e85_prix: 1.059<br>gplc_prix: 1.185<br>e10_prix: 1.99<br>sp98_prix: 1.99
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e0c4358f88d0474ffdcb33a975a24277 = L.circleMarker(
+                [44.926153290504004, -0.52054201580751],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c17231fd9d6856c0ffaf8384e38f240d);
+        
+    
+            circle_marker_e0c4358f88d0474ffdcb33a975a24277.bindTooltip(
+                `<div>
+                     <b>Ville : Ambarès-et-Lagrave</b><br>gazole_prix: 2.259<br>sp95_prix: nan<br>e85_prix: nan<br>gplc_prix: nan<br>e10_prix: 2.179<br>sp98_prix: nan
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_351368e8566ee345423501e161112774 = L.circleMarker(
+                [50.75463, 2.2446],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c17231fd9d6856c0ffaf8384e38f240d);
+        
+    
+            circle_marker_351368e8566ee345423501e161112774.bindTooltip(
+                `<div>
+                     <b>Ville : Saint-Martin-lez-Tatinghem</b><br>gazole_prix: 2.081<br>sp95_prix: nan<br>e85_prix: 0.813<br>gplc_prix: 1.099<br>e10_prix: 1.938<br>sp98_prix: 2.021
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_502ee55f38cf7b19a5ef15f0577bf17c = L.circleMarker(
+                [50.49397, 2.5718],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c17231fd9d6856c0ffaf8384e38f240d);
+        
+    
+            circle_marker_502ee55f38cf7b19a5ef15f0577bf17c.bindTooltip(
+                `<div>
+                     <b>Ville : Bruay-la-Buissière</b><br>gazole_prix: 2.049<br>sp95_prix: nan<br>e85_prix: 0.858<br>gplc_prix: 1.148<br>e10_prix: 1.889<br>sp98_prix: 2.049
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8cfa7a14a8f5ceb6e046fd41da94f9fe = L.circleMarker(
+                [50.40404, 1.5962],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c17231fd9d6856c0ffaf8384e38f240d);
+        
+    
+            circle_marker_8cfa7a14a8f5ceb6e046fd41da94f9fe.bindTooltip(
+                `<div>
+                     <b>Ville : Berck</b><br>gazole_prix: 2.059<br>sp95_prix: 1.959<br>e85_prix: nan<br>gplc_prix: nan<br>e10_prix: 1.919<br>sp98_prix: 1.999
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5fbdf46d6eae0dd2ab03c16db1d4d5ce = L.circleMarker(
+                [50.112, 3.41],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c17231fd9d6856c0ffaf8384e38f240d);
+        
+    
+            circle_marker_5fbdf46d6eae0dd2ab03c16db1d4d5ce.bindTooltip(
+                `<div>
+                     <b>Ville : Caudry</b><br>gazole_prix: 2.032<br>sp95_prix: 1.935<br>e85_prix: 0.869<br>gplc_prix: nan<br>e10_prix: 1.895<br>sp98_prix: nan
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_79b16d86de8f7a46eb43af282dc27345 = L.circleMarker(
+                [49.324, -0.457],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c17231fd9d6856c0ffaf8384e38f240d);
+        
+    
+            circle_marker_79b16d86de8f7a46eb43af282dc27345.bindTooltip(
+                `<div>
+                     <b>Ville : Courseulles-sur-Mer</b><br>gazole_prix: 2.03<br>sp95_prix: nan<br>e85_prix: nan<br>gplc_prix: nan<br>e10_prix: 1.99<br>sp98_prix: nan
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_621a4b96393cf5461d28ef8f6ea221e7 = L.circleMarker(
+                [48.943, 2.253],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c17231fd9d6856c0ffaf8384e38f240d);
+        
+    
+            circle_marker_621a4b96393cf5461d28ef8f6ea221e7.bindTooltip(
+                `<div>
+                     <b>Ville : Argenteuil</b><br>gazole_prix: 2.091<br>sp95_prix: nan<br>e85_prix: 0.949<br>gplc_prix: nan<br>e10_prix: 1.934<br>sp98_prix: 2.034
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_03e95d3e04e5195fe353b9401e77b328 = L.circleMarker(
+                [44.726, 5.03],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c17231fd9d6856c0ffaf8384e38f240d);
+        
+    
+            circle_marker_03e95d3e04e5195fe353b9401e77b328.bindTooltip(
+                `<div>
+                     <b>Ville : Crest</b><br>gazole_prix: 2.169<br>sp95_prix: nan<br>e85_prix: nan<br>gplc_prix: 1.099<br>e10_prix: 1.999<br>sp98_prix: 2.099
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d913ec2c6f674671cd7439b1f3b44cd1 = L.circleMarker(
+                [43.73015, 7.18553],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c17231fd9d6856c0ffaf8384e38f240d);
+        
+    
+            circle_marker_d913ec2c6f674671cd7439b1f3b44cd1.bindTooltip(
+                `<div>
+                     <b>Ville : Nice</b><br>gazole_prix: 1.989<br>sp95_prix: nan<br>e85_prix: 0.919<br>gplc_prix: 0.999<br>e10_prix: 1.854<br>sp98_prix: 1.974
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b7e82713640fdf29da5d2b75327a7b4e = L.circleMarker(
+                [44.362860807475, -0.85169803376746],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c17231fd9d6856c0ffaf8384e38f240d);
+        
+    
+            circle_marker_b7e82713640fdf29da5d2b75327a7b4e.bindTooltip(
+                `<div>
+                     <b>Ville : Saugnac-et-Muret</b><br>gazole_prix: 2.34<br>sp95_prix: nan<br>e85_prix: nan<br>gplc_prix: 1.06<br>e10_prix: 2.22<br>sp98_prix: 2.32
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_bbaa9dbfc73c9edb381ea94a38493a4f = L.circleMarker(
+                [42.692, 2.691],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c17231fd9d6856c0ffaf8384e38f240d);
+        
+    
+            circle_marker_bbaa9dbfc73c9edb381ea94a38493a4f.bindTooltip(
+                `<div>
+                     <b>Ville : Millas</b><br>gazole_prix: 2.277<br>sp95_prix: 2.069<br>e85_prix: nan<br>gplc_prix: nan<br>e10_prix: nan<br>sp98_prix: 2.149
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_4d7903ce004545a2248df67b45e14a98 = L.circleMarker(
+                [48.2, 2.992],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c17231fd9d6856c0ffaf8384e38f240d);
+        
+    
+            circle_marker_4d7903ce004545a2248df67b45e14a98.bindTooltip(
+                `<div>
+                     <b>Ville : Chéroy</b><br>gazole_prix: 2.089<br>sp95_prix: nan<br>e85_prix: 0.858<br>gplc_prix: nan<br>e10_prix: 1.969<br>sp98_prix: 2.054
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d5ad17cb2156d28e0094c66e42626b02 = L.circleMarker(
+                [50.058008, 1.9002544000000001],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c17231fd9d6856c0ffaf8384e38f240d);
+        
+    
+            circle_marker_d5ad17cb2156d28e0094c66e42626b02.bindTooltip(
+                `<div>
+                     <b>Ville : Pont-Remy</b><br>gazole_prix: 2.039<br>sp95_prix: nan<br>e85_prix: nan<br>gplc_prix: nan<br>e10_prix: 1.959<br>sp98_prix: 2.099
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_313b2268c548bd9d9a433f3f3f11f32b = L.circleMarker(
+                [50.44416, 2.94554],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c17231fd9d6856c0ffaf8384e38f240d);
+        
+    
+            circle_marker_313b2268c548bd9d9a433f3f3f11f32b.bindTooltip(
+                `<div>
+                     <b>Ville : Courrières</b><br>gazole_prix: 2.027<br>sp95_prix: nan<br>e85_prix: 0.859<br>gplc_prix: 0.999<br>e10_prix: 1.899<br>sp98_prix: 1.989
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c0b1dee5fa96454dca9351562dffdd7d = L.circleMarker(
+                [43.6675119789, 4.63468013303],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c17231fd9d6856c0ffaf8384e38f240d);
+        
+    
+            circle_marker_c0b1dee5fa96454dca9351562dffdd7d.bindTooltip(
+                `<div>
+                     <b>Ville : Arles</b><br>gazole_prix: 2.029<br>sp95_prix: nan<br>e85_prix: 0.858<br>gplc_prix: nan<br>e10_prix: 1.879<br>sp98_prix: 1.999
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_84849408c8977ec89881d27112cffeb7 = L.circleMarker(
+                [50.4219, 2.77373],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c17231fd9d6856c0ffaf8384e38f240d);
+        
+    
+            circle_marker_84849408c8977ec89881d27112cffeb7.bindTooltip(
+                `<div>
+                     <b>Ville : Liévin</b><br>gazole_prix: 1.974<br>sp95_prix: 1.924<br>e85_prix: 0.771<br>gplc_prix: 0.999<br>e10_prix: 1.847<br>sp98_prix: 1.939
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_925e09439e8efeed6d730e152ac8ddbd = L.circleMarker(
+                [48.827314, 7.792444000000001],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c17231fd9d6856c0ffaf8384e38f240d);
+        
+    
+            circle_marker_925e09439e8efeed6d730e152ac8ddbd.bindTooltip(
+                `<div>
+                     <b>Ville : Haguenau</b><br>gazole_prix: 2.098<br>sp95_prix: nan<br>e85_prix: 0.858<br>gplc_prix: nan<br>e10_prix: 1.958<br>sp98_prix: nan
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_90e0d1c94d18a666245c719279102fb0 = L.circleMarker(
+                [45.487973282321, 6.529250635582001],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c17231fd9d6856c0ffaf8384e38f240d);
+        
+    
+            circle_marker_90e0d1c94d18a666245c719279102fb0.bindTooltip(
+                `<div>
+                     <b>Ville : Moûtiers</b><br>gazole_prix: 2.159<br>sp95_prix: nan<br>e85_prix: 0.859<br>gplc_prix: nan<br>e10_prix: 2.049<br>sp98_prix: 2.149
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_cf18949f77be80b8f6f5d5891e9489de = L.circleMarker(
+                [46.439, 5.722],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c17231fd9d6856c0ffaf8384e38f240d);
+        
+    
+            circle_marker_cf18949f77be80b8f6f5d5891e9489de.bindTooltip(
+                `<div>
+                     <b>Ville : Moirans-en-Montagne</b><br>gazole_prix: 2.089<br>sp95_prix: nan<br>e85_prix: nan<br>gplc_prix: nan<br>e10_prix: 1.929<br>sp98_prix: 2.039
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c8c4a15c571b7a00e723a8536df07f9d = L.circleMarker(
+                [49.0146669398, 2.22190168155],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c17231fd9d6856c0ffaf8384e38f240d);
+        
+    
+            circle_marker_c8c4a15c571b7a00e723a8536df07f9d.bindTooltip(
+                `<div>
+                     <b>Ville : Taverny</b><br>gazole_prix: 1.985<br>sp95_prix: nan<br>e85_prix: 0.909<br>gplc_prix: 0.999<br>e10_prix: 1.905<br>sp98_prix: 1.999
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_985b95fd1dcb13d772641696be010bd0 = L.circleMarker(
+                [41.602, 9.276],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c17231fd9d6856c0ffaf8384e38f240d);
+        
+    
+            circle_marker_985b95fd1dcb13d772641696be010bd0.bindTooltip(
+                `<div>
+                     <b>Ville : Porto-Vecchio</b><br>gazole_prix: 2.22<br>sp95_prix: 1.98<br>e85_prix: nan<br>gplc_prix: nan<br>e10_prix: nan<br>sp98_prix: nan
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_caa8be32401f6389d4f88b84e13e9b1f = L.circleMarker(
+                [45.97868, 4.3202],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c17231fd9d6856c0ffaf8384e38f240d);
+        
+    
+            circle_marker_caa8be32401f6389d4f88b84e13e9b1f.bindTooltip(
+                `<div>
+                     <b>Ville : Amplepuis</b><br>gazole_prix: 2.049<br>sp95_prix: nan<br>e85_prix: 0.858<br>gplc_prix: nan<br>e10_prix: 1.889<br>sp98_prix: 1.999
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_038c8564327c874039ffa640083b0146 = L.circleMarker(
+                [45.87835, 3.11696],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c17231fd9d6856c0ffaf8384e38f240d);
+        
+    
+            circle_marker_038c8564327c874039ffa640083b0146.bindTooltip(
+                `<div>
+                     <b>Ville : Ménétrol</b><br>gazole_prix: 2.079<br>sp95_prix: 1.989<br>e85_prix: 0.808<br>gplc_prix: nan<br>e10_prix: 1.944<br>sp98_prix: 2.019
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_268714c417992709a959c1ee56fcaaf6 = L.circleMarker(
+                [48.58575, 2.4504],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c17231fd9d6856c0ffaf8384e38f240d);
+        
+    
+            circle_marker_268714c417992709a959c1ee56fcaaf6.bindTooltip(
+                `<div>
+                     <b>Ville : Villabé</b><br>gazole_prix: 2.021<br>sp95_prix: 1.99<br>e85_prix: 0.914<br>gplc_prix: 1.176<br>e10_prix: 1.874<br>sp98_prix: 1.99
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e2526c0147aa78930dbc3cd04428fdc1 = L.circleMarker(
+                [46.911, 5.77],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c17231fd9d6856c0ffaf8384e38f240d);
+        
+    
+            circle_marker_e2526c0147aa78930dbc3cd04428fdc1.bindTooltip(
+                `<div>
+                     <b>Ville : Arbois</b><br>gazole_prix: 2.199<br>sp95_prix: nan<br>e85_prix: 0.959<br>gplc_prix: nan<br>e10_prix: 2.179<br>sp98_prix: 2.199
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_46acd2aea58282c6b14e1063edb048e8 = L.circleMarker(
+                [48.42907, 2.15983],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c17231fd9d6856c0ffaf8384e38f240d);
+        
+    
+            circle_marker_46acd2aea58282c6b14e1063edb048e8.bindTooltip(
+                `<div>
+                     <b>Ville : Étampes</b><br>gazole_prix: 2.059<br>sp95_prix: 1.967<br>e85_prix: 0.807<br>gplc_prix: nan<br>e10_prix: 1.984<br>sp98_prix: 2.047
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_95d42d51c490fa3cf2f465ab912738aa = L.circleMarker(
+                [43.894, 1.883],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c17231fd9d6856c0ffaf8384e38f240d);
+        
+    
+            circle_marker_95d42d51c490fa3cf2f465ab912738aa.bindTooltip(
+                `<div>
+                     <b>Ville : Gaillac</b><br>gazole_prix: 2.065<br>sp95_prix: nan<br>e85_prix: 0.912<br>gplc_prix: nan<br>e10_prix: 1.937<br>sp98_prix: 2.025
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_bdc8e2fce0bfbcd609174196a96d0c9d = L.circleMarker(
+                [45.83907, 3.50961],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c17231fd9d6856c0ffaf8384e38f240d);
+        
+    
+            circle_marker_bdc8e2fce0bfbcd609174196a96d0c9d.bindTooltip(
+                `<div>
+                     <b>Ville : Thiers</b><br>gazole_prix: 2.061<br>sp95_prix: nan<br>e85_prix: 0.908<br>gplc_prix: 1.176<br>e10_prix: 1.939<br>sp98_prix: 2.029
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e561d546d409b1d56329e9e3276ff6f7 = L.circleMarker(
+                [43.623, 3.898],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c17231fd9d6856c0ffaf8384e38f240d);
+        
+    
+            circle_marker_e561d546d409b1d56329e9e3276ff6f7.bindTooltip(
+                `<div>
+                     <b>Ville : Castelnau-le-Lez</b><br>gazole_prix: 2.089<br>sp95_prix: nan<br>e85_prix: 0.939<br>gplc_prix: nan<br>e10_prix: 1.925<br>sp98_prix: 2.035
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6d90fd84f83e74ff23b9c9a71efd77a2 = L.circleMarker(
+                [46.287918551893995, 4.8075269731918],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c17231fd9d6856c0ffaf8384e38f240d);
+        
+    
+            circle_marker_6d90fd84f83e74ff23b9c9a71efd77a2.bindTooltip(
+                `<div>
+                     <b>Ville : Mâcon</b><br>gazole_prix: 1.988<br>sp95_prix: nan<br>e85_prix: nan<br>gplc_prix: nan<br>e10_prix: 1.86<br>sp98_prix: 1.98
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_604280d22389964db4ef21202eb01d2b = L.circleMarker(
+                [48.767, 2.368],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c17231fd9d6856c0ffaf8384e38f240d);
+        
+    
+            circle_marker_604280d22389964db4ef21202eb01d2b.bindTooltip(
+                `<div>
+                     <b>Ville : Chevilly-Larue</b><br>gazole_prix: 2.176<br>sp95_prix: nan<br>e85_prix: 0.959<br>gplc_prix: nan<br>e10_prix: 1.981<br>sp98_prix: 2.081
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_59495f4f4136ea5a347150d4f3b547ef = L.circleMarker(
+                [48.84497, 7.61945],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c17231fd9d6856c0ffaf8384e38f240d);
+        
+    
+            circle_marker_59495f4f4136ea5a347150d4f3b547ef.bindTooltip(
+                `<div>
+                     <b>Ville : Niedermodern</b><br>gazole_prix: 2.153<br>sp95_prix: nan<br>e85_prix: nan<br>gplc_prix: nan<br>e10_prix: 1.989<br>sp98_prix: 2.119
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_905c3f80ee0e95dc54c66caafacb86fd = L.circleMarker(
+                [45.657, 5.911],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c17231fd9d6856c0ffaf8384e38f240d);
+        
+    
+            circle_marker_905c3f80ee0e95dc54c66caafacb86fd.bindTooltip(
+                `<div>
+                     <b>Ville : Drumettaz-Clarafond</b><br>gazole_prix: 1.999<br>sp95_prix: nan<br>e85_prix: 0.895<br>gplc_prix: 1.099<br>e10_prix: 1.845<br>sp98_prix: 1.959
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_cb69695ff0c6cbdff9095b854acf928e = L.circleMarker(
+                [44.888, -0.579],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c17231fd9d6856c0ffaf8384e38f240d);
+        
+    
+            circle_marker_cb69695ff0c6cbdff9095b854acf928e.bindTooltip(
+                `<div>
+                     <b>Ville : Bruges</b><br>gazole_prix: 2.251<br>sp95_prix: nan<br>e85_prix: nan<br>gplc_prix: 1.033<br>e10_prix: 2.027<br>sp98_prix: 2.127
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_aaeaf05d00469b8ddd3c77d917fb82ea = L.circleMarker(
+                [44.424, 2.156],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c17231fd9d6856c0ffaf8384e38f240d);
+        
+    
+            circle_marker_aaeaf05d00469b8ddd3c77d917fb82ea.bindTooltip(
+                `<div>
+                     <b>Ville : Lanuéjouls</b><br>gazole_prix: 2.199<br>sp95_prix: nan<br>e85_prix: nan<br>gplc_prix: nan<br>e10_prix: 2.059<br>sp98_prix: 2.139
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_119b39501d0c4815203ae79714ed8009 = L.circleMarker(
+                [45.75333, 6.27791],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c17231fd9d6856c0ffaf8384e38f240d);
+        
+    
+            circle_marker_119b39501d0c4815203ae79714ed8009.bindTooltip(
+                `<div>
+                     <b>Ville : Faverges-Seythenex</b><br>gazole_prix: 2.099<br>sp95_prix: 1.969<br>e85_prix: nan<br>gplc_prix: nan<br>e10_prix: 1.899<br>sp98_prix: nan
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_63c4694805e2cec714c108823c33a18f = L.circleMarker(
+                [48.57, -3.708],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c17231fd9d6856c0ffaf8384e38f240d);
+        
+    
+            circle_marker_63c4694805e2cec714c108823c33a18f.bindTooltip(
+                `<div>
+                     <b>Ville : Plouigneau</b><br>gazole_prix: 2.13<br>sp95_prix: 2.05<br>e85_prix: nan<br>gplc_prix: nan<br>e10_prix: 2.01<br>sp98_prix: nan
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2f99439c0518e8fd3d672ad875526a2c = L.circleMarker(
+                [45.53252, 5.586953],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c17231fd9d6856c0ffaf8384e38f240d);
+        
+    
+            circle_marker_2f99439c0518e8fd3d672ad875526a2c.bindTooltip(
+                `<div>
+                     <b>Ville : Les Abrets en Dauphiné</b><br>gazole_prix: 2.189<br>sp95_prix: nan<br>e85_prix: nan<br>gplc_prix: nan<br>e10_prix: 2.049<br>sp98_prix: 2.139
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d9f37cf0bd4ea3676e69ebd3cee6f02c = L.circleMarker(
+                [47.474, 0.777],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c17231fd9d6856c0ffaf8384e38f240d);
+        
+    
+            circle_marker_d9f37cf0bd4ea3676e69ebd3cee6f02c.bindTooltip(
+                `<div>
+                     <b>Ville : Monnaie</b><br>gazole_prix: 2.25<br>sp95_prix: nan<br>e85_prix: 1.059<br>gplc_prix: 1.174<br>e10_prix: 1.99<br>sp98_prix: 1.99
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8353406e1f40dbd83676042b57a23abc = L.circleMarker(
+                [47.3913, 6.84753],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c17231fd9d6856c0ffaf8384e38f240d);
+        
+    
+            circle_marker_8353406e1f40dbd83676042b57a23abc.bindTooltip(
+                `<div>
+                     <b>Ville : Blamont</b><br>gazole_prix: 2.069<br>sp95_prix: nan<br>e85_prix: 0.869<br>gplc_prix: nan<br>e10_prix: 1.917<br>sp98_prix: 2.019
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5f97cc470a5db99c7d5ce80e86b6a6db = L.circleMarker(
+                [45.82, 3.15],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c17231fd9d6856c0ffaf8384e38f240d);
+        
+    
+            circle_marker_5f97cc470a5db99c7d5ce80e86b6a6db.bindTooltip(
+                `<div>
+                     <b>Ville : Gerzat</b><br>gazole_prix: 2.069<br>sp95_prix: nan<br>e85_prix: nan<br>gplc_prix: nan<br>e10_prix: 1.899<br>sp98_prix: 2.089
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c9b2d98c24b4b82fb297477d140906c0 = L.circleMarker(
+                [48.861, 4.485],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c17231fd9d6856c0ffaf8384e38f240d);
+        
+    
+            circle_marker_c9b2d98c24b4b82fb297477d140906c0.bindTooltip(
+                `<div>
+                     <b>Ville : Pogny</b><br>gazole_prix: 2.089<br>sp95_prix: nan<br>e85_prix: nan<br>gplc_prix: nan<br>e10_prix: 1.985<br>sp98_prix: 2.099
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+</script>
+</html>

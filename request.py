@@ -5,6 +5,8 @@ import geopandas
 import matplotlib.pyplot as plt
 from geodatasets import get_path
 import mplcursors
+import folium
+import subprocess
 
 url = "https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/prix-des-carburants-en-france-flux-instantane-v2/records"
 response = requests.get(url, params={"limit": 100}, timeout=15)
@@ -48,26 +50,32 @@ gdf = geopandas.GeoDataFrame(
     df, geometry=geopandas.points_from_xy(df.Longitude, df.Latitude), crs="EPSG:4326"
 )
 
-world = geopandas.read_file(get_path("naturalearth.land"))
+# Create interactive OpenStreetMap centered on France
+m = folium.Map(
+    location=[46.603354, 1.888334],
+    tiles="https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",
+    attr="Tiles &copy; Esri",
+    zoom_start=6,
+)
 
-# We restrict to France.
-bbox_france = [-5.5, 41.0, 10.0, 51.5]
-ax = world.clip(bbox_france).plot(color="white", edgecolor="black")
+# Add points and hover infobubbles from the GeoDataFrame
+for _, row in gdf.iterrows():
+    tooltip_text = (
+        f"<b>Ville : {row['City']}</b><br>"
+        f"gazole_prix: {row['gazole_prix']}<br>"
+        f"sp95_prix: {row['sp95_prix']}<br>"
+        f"e85_prix: {row['e85_prix']}<br>"
+        f"gplc_prix: {row['gplc_prix']}<br>"
+        f"e10_prix: {row['e10_prix']}<br>"
+        f"sp98_prix: {row['sp98_prix']}"
+    )
 
-# We can now plot our ``GeoDataFrame``.
-stations = gdf.plot(ax=ax, color="red", markersize=20)
-
-# We unlock the map in France
-ax.set_xlim(bbox_france[0], bbox_france[2])
-ax.set_ylim(bbox_france[1], bbox_france[3])
-
-# We add an infobubble in each points :
-cursor = mplcursors.cursor(ax.collections[-1], hover=True)
-
-@cursor.connect("add")
-def on_add(sel):
-    row = gdf.iloc[sel.index]
-    sel.annotation.set_text(f"Ville : {row['City']}\ngazole_prix: {row['gazole_prix']}\nsp95_prix: {row['sp95_prix']}\ne85_prix: {row['e85_prix']}\ngplc_prix: {row['gplc_prix']}\ne10_prix: {row['e10_prix']}\nsp98_prix: {row['sp98_prix']}")
-    sel.annotation.get_bbox_patch().set(fc="white", alpha=0.9)
-
-plt.show()
+    folium.CircleMarker(
+        location=[row["Latitude"], row["Longitude"]],
+        radius=6,
+        color="red",
+        fill=True,
+        fill_color="red",
+        fill_opacity=0.85,
+        tooltip=folium.Tooltip(tooltip_text),
+    ).add_to(m)
