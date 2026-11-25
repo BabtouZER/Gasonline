@@ -3,9 +3,9 @@ import geopandas
 import folium
 from folium.plugins import MarkerCluster
 
-from init_database import *
+from reset_database import *
 
-conn = connexion()
+conn = connect_database()
 cur = conn.cursor()
 cur.execute('SELECT * FROM Location')
 rows = cur.fetchall()
