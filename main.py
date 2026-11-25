@@ -63,7 +63,12 @@ def insert_data():
                     id_station, id_loc, services, opening_schedule
                 ) VALUES (?, ?, ?, ?)
                 """,
-                (s["id"], id_loc, s["services"], s["horaires"]),
+                (
+                    s["id"],
+                    id_loc,
+                    s.get("services"),
+                    s.get("horaires"),
+                ),
             )
 
         prices = {

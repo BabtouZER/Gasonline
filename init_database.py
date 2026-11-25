@@ -13,19 +13,19 @@ def create_tables(conn):
     CREATE TABLE IF NOT EXISTS Station (
         id_station INTEGER PRIMARY KEY,
         id_loc INTEGER NOT NULL,
-        services TEXT NOT NULL,
-        opening_schedule TEXT NOT NULL,
+        services TEXT,
+        opening_schedule TEXT,
         FOREIGN KEY (id_loc) REFERENCES Location(id_loc)
     );
     CREATE TABLE IF NOT EXISTS Location (
         id_loc INTEGER PRIMARY KEY,
         lat REAL NOT NULL,
         long REAL NOT NULL,
-        region TEXT NOT NULL,
-        department_code INTEGER NOT NULL,
-        city TEXT NOT NULL,
-        postal_code INTEGER NOT NULL,
-        adress TEXT NOT NULL
+        region TEXT,
+        department_code INTEGER,
+        city TEXT,
+        postal_code INTEGER,
+        adress TEXT
     );
     CREATE TABLE IF NOT EXISTS Gasoline (
         id_price INTEGER PRIMARY KEY,
@@ -38,8 +38,9 @@ def create_tables(conn):
     ''')
     conn.commit()
 
-if __name__ == '__main__':
+if __name__ == "__main__":
+    Path(DB).unlink(missing_ok=True)  # Deletes the existing database and all its data
     conn = connexion()
     create_tables(conn)
-    print('Database has been created :', DB)
+    print("Database has been created :", DB)
     conn.close()
