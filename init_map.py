@@ -2,6 +2,7 @@ import pandas as pd
 import geopandas
 import folium
 from folium.plugins import MarkerCluster
+from folium.plugins import FloatImage
 import ast
 
 from reset_database import *
@@ -88,6 +89,20 @@ folium.plugins.Fullscreen(
     title_cancel="Exit me",
     force_separate_button=True,
 ).add_to(m)
+
+FloatImage(
+    "logo.png",
+    bottom=3,       # Proche du bord bas de l'écran (3 %)
+    left=2,         # Proche du bord gauche de l'écran (2 %)
+    width="200px"   # Image plus grande (augmentez à 250px ou 300px si besoin)
+).add_to(m)
+
+favicon_html = """
+<title>Carte des carburants en France</title>
+<link rel="icon" type="image/png" href="logo.png">
+"""
+
+m.get_root().header.add_child(folium.Element(favicon_html))
 
 # Marker groups
 marker_cluster = MarkerCluster().add_to(m)
