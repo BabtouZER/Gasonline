@@ -91,7 +91,7 @@ folium.plugins.Fullscreen(
 ).add_to(m)
 
 FloatImage(
-    "logo.png",
+    "rsc/logo.png",
     bottom=3,       # Proche du bord bas de l'écran (3 %)
     left=2,         # Proche du bord gauche de l'écran (2 %)
     width="200px"   # Image plus grande (augmentez à 250px ou 300px si besoin)
@@ -99,7 +99,7 @@ FloatImage(
 
 favicon_html = """
 <title>Carte des carburants en France</title>
-<link rel="icon" type="image/png" href="logo.png">
+<link rel="icon" type="image/png" href="rsc/logo.png">
 """
 
 m.get_root().header.add_child(folium.Element(favicon_html))

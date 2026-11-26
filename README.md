@@ -35,7 +35,7 @@ uv run init_map.py
 #### Look at the map
 Open the file : `carte_carburants.html`. It must look like : 
 
-![Gasonline](./photo_map.png)
+![Gasonline](./rsc/photo_map.png)
 
 You can zoom in the map. To see the prices of the gasolines available, you must pass the mouse on a marker. To see the services available, click on it.
 
