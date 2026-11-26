@@ -47,6 +47,7 @@ def get_price_gasoline(cur, gasoline_name):
 # print(len(get_price_gasoline(cur, "SP98")))
 # print(len(get_column_table(cur, "Location.adress")))
 
+print("We collect the data from the database...")
 data_city_marker = {
     "City": get_column_table(cur, "Location.city"),
     "Country": ["France" for _ in range(len(get_column_table(cur, "lat")))],
@@ -82,6 +83,7 @@ m = folium.Map(
 marker_cluster = MarkerCluster().add_to(m)
 
 # Add points and hover infobubbles from the GeoDataFrame
+print("We add the markers on the map...")
 for _, row in gdf.iterrows():
     tooltip_text = (
         f"<b>Ville : {row['City']}</b><br>"
@@ -105,5 +107,6 @@ for _, row in gdf.iterrows():
     ).add_to(marker_cluster)
     
 # Save and open the map in your Windows browser from WSL
+print("We save the HTML file...")
 m.save("carte_carburants.html")
 print("File saved !")
