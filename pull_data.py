@@ -8,7 +8,8 @@ def fetch_stations():
     url = "https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/prix-des-carburants-en-france-flux-instantane-v2/records"
     station_records = []
     offset = 0
-
+    
+    print("We get the data from the API...")
     while True:
         response = requests.get(
             url,
@@ -33,6 +34,7 @@ def store_station_data():
     cursor = connection.cursor()
     observed_at = date.today().isoformat()
 
+    print("We put the data from the API into the database...")
     for station in station_records:
         cursor.execute(
             "SELECT id_station FROM Station WHERE id_station = ?",
@@ -89,7 +91,8 @@ def store_station_data():
                 """,
                 (station["id"], fuel_type, price, observed_at),
             )
-
+    
+    print("Database is full !")
     connection.commit()
     connection.close()
 
