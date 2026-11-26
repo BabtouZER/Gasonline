@@ -1,9 +1,9 @@
-![Gasonline](./logo.png)
+![Gasonline](./rsc/logo.png)
 
 ## Description
 *Gasonline* is a Python project which creates a map of the price of Gasoline in every station in France. It collects the data from the API ([here](https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/prix-des-carburants-en-france-flux-instantane-v2/records)).
 
-![Gasonline](./workflow.png)
+![Gasonline](./rsc/workflow.png)
 *Gasonline project Workflow*
 
 ### Clone the project 
