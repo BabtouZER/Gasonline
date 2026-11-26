@@ -89,7 +89,8 @@ def store_station_data():
                 """,
                 (station["id"], fuel_type, price, observed_at),
             )
-
+    
+    print("Database is full !")
     connection.commit()
     connection.close()
 
