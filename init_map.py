@@ -82,6 +82,13 @@ m = folium.Map(
     zoom_start=6,
 )
 
+folium.plugins.Fullscreen(
+    position="topright",
+    title="Expand me",
+    title_cancel="Exit me",
+    force_separate_button=True,
+).add_to(m)
+
 # Marker groups
 marker_cluster = MarkerCluster().add_to(m)
 
