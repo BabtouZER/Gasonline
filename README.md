@@ -10,11 +10,12 @@
 ```
 git clone https://github.com/BabtouZER/BDD_Project_S7.git
 ```
-
-### Launch the project
 ```
 cd BDD_Project_S7
 ```
+
+### Launch the project
+
 On your computer, download : `Python` and `uv`. Then : 
 #### Init the database
 ```
@@ -37,3 +38,21 @@ Open the file : `carte_carburants.html`. It must look like :
 ![Gasonline](./photo_map.png)
 
 You can zoom in the map. To see the prices of the gasolines available, you must pass the mouse on a marker. To see the services available, click on it.
+
+
+### Dev
+Create an issue ([here](https://github.com/BabtouZER/BDD_Project_S7/issues)).
+Do your modifications. Add your modified files with : 
+```
+git add <first_file> <second_file>
+```
+
+Commit with : 
+```
+git commit -m "closes #<number_of_your_issue_resolved>"
+```
+
+Push to the repo : 
+```
+git push origin main
+```
