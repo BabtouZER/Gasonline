@@ -1,1 +1,29 @@
 # BDD_Project_S7
+
+## Description
+This Python project creates a map of the price of Gasoline in every station in France. It collects the data from the API ([here](https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/prix-des-carburants-en-france-flux-instantane-v2/records)).
+
+### Clone the project 
+```
+git clone https://github.com/BabtouZER/BDD_Project_S7.git
+```
+
+### Launch the project
+```
+cd BDD_Project_S7
+```
+On your computer, download : `Python` and `uv`. Then : 
+#### Init the database
+```
+uv run reset_database.py
+```
+
+#### Pull the data from the API
+```
+uv run pull_data.py
+```
+
+#### Create the map
+```
+uv run init_map.py
+```
