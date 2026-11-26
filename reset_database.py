@@ -5,7 +5,6 @@ DATABASE_PATH = Path(__file__).with_name("database.db")
 
 
 def connect_database():
-    print("Connection to the database...")
     connection = sqlite3.connect(DATABASE_PATH)
     connection.execute("PRAGMA foreign_keys = ON")
     return connection

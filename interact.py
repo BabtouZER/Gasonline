@@ -1,10 +1,10 @@
-import requests
 from contextlib import closing
 from datetime import date
 from reset_database import connect_database
 
 
-def lower_price_department(dep, fuel_type = "GO"):
+def lower_price_department(dep = 35, fuel_type = "GO"):
+    """Print the 10 lower price stations for a certain fuel type in a department"""
     connection = connect_database()
     cursor = connection.cursor()
 
@@ -24,14 +24,16 @@ def lower_price_department(dep, fuel_type = "GO"):
     )
 
     rows = cursor.fetchall()
-    print(rows)
     for row in rows:
         print(row)
     
     connection.close()
 
+lower_price_department()
+
 def fuel_available(station_id):
-    with closing(connect_database()) as connection:
+    """Return fuel available with their price for a station today"""
+    with closing(connect_database()) as connection: # Open an SQLite connection in the with block
         return connection.execute(
             """
             SELECT fuel_type, price
@@ -42,10 +44,13 @@ def fuel_available(station_id):
             ORDER BY fuel_type
             """,
             (station_id, date.today().isoformat()),
-        ).fetchall()
+        ).fetchall() # return the liste compose with tuples (gas_type, gas_price)
 
-def list_by_postal_code(postal_code):
-    with closing(connect_database()) as connection:
+# print(fuel_available(5100009))
+
+def list_by_postal_code(postal_code = 35350):
+    """Print the station and their fuel with a specified postal code"""
+    with closing(connect_database()) as connection: # get the station location and id (to use fuel_available())
         stations = connection.execute(
             """
             SELECT Station.id_station, Location.adress,
@@ -58,7 +63,7 @@ def list_by_postal_code(postal_code):
             (postal_code,),
         ).fetchall()
 
-    for station_id, adress, postal_code, city in stations:
+    for station_id, adress, postal_code, city in stations: # print all the info for each station
         fuels = fuel_available(station_id)
         print(f"\nStation {station_id}: {adress}, {postal_code} {city}")
         if fuels:
@@ -67,4 +72,4 @@ def list_by_postal_code(postal_code):
         else:
             print("  No fuel prices recorded today.")
 
-list_by_postal_code(35520)
+# list_by_postal_code()
