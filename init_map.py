@@ -2,6 +2,7 @@ import pandas as pd
 import geopandas
 import folium
 from folium.plugins import MarkerCluster
+import ast
 
 from reset_database import *
 
@@ -34,6 +35,7 @@ def get_price_gasoline(cur, gasoline_name):
     return [row[0] for row in cur.fetchall()]
 
 # print(get_price_gasoline(cur, "GO"))
+# print([_ for _ in ast.literal_eval(get_column_table(cur, "Station.services")[1])["service"]])
 
 # print(len(["France" for _ in range(len(get_column_table(cur, "lat")))]))
 # print(len(get_column_table(cur, "Location.city")))
@@ -47,7 +49,7 @@ def get_price_gasoline(cur, gasoline_name):
 # print(len(get_price_gasoline(cur, "SP98")))
 # print(len(get_column_table(cur, "Location.adress")))
 
-print("We collect the data from the database...")
+print("We collect the data...")
 data_city_marker = {
     "City": get_column_table(cur, "Location.city"),
     "Country": ["France" for _ in range(len(get_column_table(cur, "lat")))],
@@ -59,7 +61,8 @@ data_city_marker = {
     "gplc_prix": get_price_gasoline(cur, "GPL"),
     "e10_prix": get_price_gasoline(cur, "E10"),
     "sp98_prix": get_price_gasoline(cur, "SP98"),
-    "adresse": get_column_table(cur, "Location.adress")
+    "adresse": get_column_table(cur, "Location.adress"),
+    "services": get_column_table(cur, "Station.services")
 }
 
 # print(data_city_marker)
@@ -95,15 +98,29 @@ for _, row in gdf.iterrows():
         f"Sans plomb E10: {row['e10_prix']} €/litre<br>"
         f"Sans Plomb 98: {row['sp98_prix']} €/litre"
     )
+    
+    if pd.notna(row['services']):
+        services_data = ast.literal_eval(str(row['services']))
+        liste_services = ", ".join(services_data.get("service", []))
+    else:
+        liste_services = "Aucun service renseigné"
+
+    description = {
+        "popup": 
+            f"<b>Ville : {row['City']}</b><br>"
+            f"<b>Adresse : {row['adresse']}</b><br>"
+            f"<b>Services : </b><br>{liste_services}",
+    }
 
     folium.CircleMarker(
         location=[row["Latitude"], row["Longitude"]],
-        radius=6,
+        radius=6,   
         color="red",
         fill=True,
         fill_color="red",
         fill_opacity=0.85,
         tooltip=folium.Tooltip(tooltip_text),
+        **description
     ).add_to(marker_cluster)
     
 # Save and open the map in your Windows browser from WSL
